@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Taskflow — To Do</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Ambient background blobs -->
+  <div class="bg-blobs" aria-hidden="true">
+    <div class="blob blob-purple"></div>
+    <div class="blob blob-teal"></div>
+    <div class="blob blob-amber"></div>
+  </div>
+
+  <div class="app">
+
+    <!-- ── Header ── -->
+    <header class="header">
+      <div class="header-top">
+        <div class="logo">Taskflow</div>
+        <div class="date-badge" id="dateBadge"></div>
+      </div>
+      <div class="stats-row">
+        <div class="stat-pill">Total <span id="totalCount">0</span></div>
+        <div class="stat-pill">Done <span id="doneCount">0</span></div>
+        <div class="stat-pill">Left <span id="pendingCount">0</span></div>
+      </div>
+    </header>
+
+    <!-- ── Input ── -->
+    <section class="input-area" aria-label="Add new task">
+      <div class="input-wrapper" id="inputWrapper">
+        <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+        </svg>
+        <input
+          type="text"
+          id="taskInput"
+          placeholder="Add a new task…"
+          maxlength="120"
+          autocomplete="off"
+          aria-label="Task name"
+        />
+        <select class="priority-select" id="prioritySelect" aria-label="Priority">
+          <option value="low">🟢 Low</option>
+          <option value="medium" selected>🟡 Medium</option>
+          <option value="high">🔴 High</option>
+        </select>
+        <button class="add-btn" id="addBtn" aria-label="Add task">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ── Progress ── -->
+    <div class="progress-wrap">
+      <div class="progress-label">
+        <span>Progress</span>
+        <strong id="progressPct">0%</strong>
+      </div>
+      <div class="progress-track" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" id="progressBar">
+        <div class="progress-fill" id="progressFill" style="width:0%"></div>
+      </div>
+    </div>
+
+    <!-- ── Filters ── -->
+    <nav class="filter-bar" aria-label="Filter tasks">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="active">Active</button>
+      <button class="filter-btn" data-filter="done">Completed</button>
+      <button class="filter-btn" data-filter="high">🔴 High</button>
+      <button class="filter-btn" data-filter="medium">🟡 Medium</button>
+      <button class="filter-btn" data-filter="low">🟢 Low</button>
+    </nav>
+
+    <!-- ── Section label ── -->
+    <p class="section-label" id="sectionLabel">All tasks</p>
+
+    <!-- ── Task list ── -->
+    <ul class="task-list" id="taskList" aria-live="polite" aria-label="Task list"></ul>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
